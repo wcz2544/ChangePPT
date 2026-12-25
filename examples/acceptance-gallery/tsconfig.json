@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "composite": false,
+    "baseUrl": ".",
+    "paths": {
+      "@changeppt/core": ["../../packages/core/src/index.ts"],
+      "@changeppt/core/transitions/*": ["../../packages/core/src/transitions/*.ts"],
+      "@changeppt/core/primitives/*": ["../../packages/core/src/primitives/*.ts"]
+    }
+  },
+  "include": ["deck.ts", "scenes/**/*.ts"]
+}

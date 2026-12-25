@@ -1,0 +1,32 @@
+{
+  "name": "changeppt-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wcz2544/ChangePPT.git"
+  },
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "examples/*"
+  ],
+  "scripts": {
+    "typecheck": "tsc -p packages/core/tsconfig.json --noEmit && tsc -p packages/cli/tsconfig.json --noEmit && tsc -p examples/acceptance-gallery/tsconfig.json --noEmit && tsc -p examples/flagship/tsconfig.json --noEmit",
+    "build:core": "npm --workspace=@changeppt/core run build",
+    "build:cli": "npm --workspace=@changeppt/cli run build",
+    "build": "npm run build:core && npm run build:cli",
+    "test": "npm --workspace=@changeppt/cli run test",
+    "build:m0": "node packages/cli/dist/bin.js build examples/acceptance-gallery/deck.ts --out examples/acceptance-gallery/dist/m0-slice.html",
+    "qa:m0": "node packages/cli/dist/bin.js qa examples/acceptance-gallery/dist/m0-slice.html"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/pngjs": "^6.0.5",
+    "@types/three": "^0.172.0",
+    "esbuild": "^0.25.0",
+    "pngjs": "^7.0.0",
+    "typescript": "^5.7.3"
+  }
+}

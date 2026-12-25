@@ -1,0 +1,26 @@
+{
+  "name": "@changeppt/cli",
+  "version": "0.1.0",
+  "type": "module",
+  "bin": {
+    "changeppt": "./dist/bin.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test --test-concurrency=1 test/m1.test.mjs test/m3-qa.test.mjs test/remediation-wave1.test.mjs test/remediation-wave2.test.mjs test/director-upgrades.test.mjs"
+  },
+  "dependencies": {
+    "esbuild": "^0.25.0",
+    "fontverter": "^2.1.0",
+    "harfbuzzjs": "^1.6.4",
+    "playwright-core": "^1.50.0",
+    "pngjs": "^7.0.0",
+    "subset-font": "^2.4.0",
+    "typescript": "^5.7.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/pngjs": "^6.0.5"
+  }
+}

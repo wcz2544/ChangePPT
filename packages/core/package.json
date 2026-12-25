@@ -1,0 +1,40 @@
+{
+  "name": "@changeppt/core",
+  "version": "0.1.0",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./transitions/*": {
+      "types": "./dist/transitions/*.d.ts",
+      "import": "./dist/transitions/*.js"
+    },
+    "./primitives/*": {
+      "types": "./dist/primitives/*.d.ts",
+      "import": "./dist/primitives/*.js"
+    },
+    "./lookdev": {
+      "types": "./dist/lookdev/index.d.ts",
+      "import": "./dist/lookdev/index.js"
+    },
+    "./lookdev/*": {
+      "types": "./dist/lookdev/*.d.ts",
+      "import": "./dist/lookdev/*.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "three": "^0.172.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.172.0"
+  }
+}

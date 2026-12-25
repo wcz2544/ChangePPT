@@ -1,0 +1,11 @@
+node_modules/
+dist/
+build/
+*.tsbuildinfo
+qa-out/
+.qa/
+.agent-context/
+promo-video/
+*.log
+.DS_Store
+Thumbs.db
